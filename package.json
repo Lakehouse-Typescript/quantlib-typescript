@@ -2,6 +2,14 @@
   "name": "quantlib-typescript",
   "version": "0.1.0",
   "description": "Price options, bonds and swaps and measure portfolio risk with native TypeScript, market calendars and calibrated yield curves.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/quantlib-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/quantlib-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/quantlib-typescript/issues"
+  },
   "keywords": [
     "quantlib",
     "finance",
@@ -32,6 +40,7 @@
     "dist",
     "examples",
     "FEATURES.md",
+    "GUIDE.md",
     "reference/*.md"
   ],
   "scripts": {

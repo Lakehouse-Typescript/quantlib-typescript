@@ -2,9 +2,11 @@
 
 Price options, bonds and swaps in Node.js or a browser. This independent TypeScript implementation of [QuantLib](https://www.quantlib.org/) includes Black–Scholes pricing, Monte Carlo simulation and a JSON command line.
 
-Node.js 20+ · [Features](FEATURES.md) · [Bond and CLI examples](GUIDE.md)
+Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/quantlib-typescript/blob/main/FEATURES.md) · [Bond and CLI examples](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
-## Try it locally
+<a id="try-it-locally"></a>
+
+## Quick start
 
 Run the [portfolio example](examples/portfolio.mjs) from the checkout.
 
