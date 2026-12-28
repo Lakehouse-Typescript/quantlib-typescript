@@ -1,0 +1,4175 @@
+{
+  "version": "1.44.1",
+  "cases": [
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885
+      },
+      "expected": {
+        "price": 16.26499341060846,
+        "delta": 0.639122677003965,
+        "gamma": 0.011459646331276703,
+        "vega": 30.76785534764999,
+        "theta": -10.955982809136396,
+        "rho": 29.604917388387022,
+        "dividendRho": -37.62601002923503
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "price": 16.26499341060846
+      },
+      "expected": 0.3820302667872885
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "payoff": "cash"
+      },
+      "expected": 0.5392286697938915
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "payoff": "asset"
+      },
+      "expected": 76.29718700372656
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "call",
+        "strike": 111.32975109810855,
+        "forward": 118.83278688279424,
+        "time": 0.4931506849315068,
+        "discount": 0.9923491640683274,
+        "volatility": 0.3820302667872885
+      },
+      "expected": {
+        "price": 16.264993410608465,
+        "delta": 0.6420550170129322,
+        "gamma": 0.011565042895774424,
+        "vega": 30.767855347649988
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "call",
+        "strike": 111.32975109810855,
+        "forward": 118.83278688279424,
+        "time": 0.4931506849315068,
+        "discount": 0.9923491640683274,
+        "volatility": 45.60600922938693
+      },
+      "expected": {
+        "price": 16.748217563291192,
+        "delta": 0.5880800887027359,
+        "gamma": 0.0120266493903602,
+        "vega": 0.270486977964839
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "steps": 150,
+        "exercise": "american",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 16.368713585329317,
+        "delta": 0.6441110048381135,
+        "gamma": 0.011674142277510827
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "steps": 150,
+        "exercise": "european",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 16.282564320077395,
+        "delta": 0.6392496382444118,
+        "gamma": 0.011478004237703898
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "crr"
+      },
+      "expected": {
+        "price": 16.328441582211905,
+        "delta": 0.6426302574392366,
+        "gamma": 0.011663584840447645
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "barrier": {
+          "level": 137.28470012298004,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 15.460002374876707
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "barrier": {
+          "level": 137.28470012298004,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 0.8049910357317405
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "barrier": {
+          "level": 101.4713000908983,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 2.749208400179885
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "barrier": {
+          "level": 101.4713000908983,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 13.515785010428562
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "call",
+        "spot": 119.37800010693917,
+        "strike": 111.32975109810855,
+        "rate": 0.015573847821257213,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.02485615786752937,
+        "volatility": 0.3820302667872885,
+        "observations": 6
+      },
+      "expected": 11.882801428465191
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702
+      },
+      "expected": {
+        "price": 39.35666394359338,
+        "delta": -0.6695317186617091,
+        "gamma": 0.007730262400447807,
+        "vega": 33.87022608301297,
+        "theta": -20.40566950846858,
+        "rho": -64.85039696947393,
+        "dividendRho": 45.441631189071714
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "price": 39.35666394359338
+      },
+      "expected": 0.4690703559401702
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "payoff": "cash"
+      },
+      "expected": 0.7914449958399897
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "payoff": "asset"
+      },
+      "expected": 92.14552991117324
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "put",
+        "strike": 166.1545584923416,
+        "forward": 134.69893904625127,
+        "time": 0.4931506849315068,
+        "discount": 1.0035084711293158,
+        "volatility": 0.4690703559401702
+      },
+      "expected": {
+        "price": 39.356663943593354,
+        "delta": -0.6840850459819393,
+        "gamma": 0.008069973662892182,
+        "vega": 33.87022608301299
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "put",
+        "strike": 166.1545584923416,
+        "forward": 134.69893904625127,
+        "time": 0.4931506849315068,
+        "discount": 1.0035084711293158,
+        "volatility": 64.55666745725688
+      },
+      "expected": {
+        "price": 38.13403931578115,
+        "delta": -0.7587655230947882,
+        "gamma": 0.006941584760472135,
+        "vega": 0.22099343622320305
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "steps": 150,
+        "exercise": "american",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 39.38127866108404,
+        "delta": -0.6693373955422407,
+        "gamma": 0.007742536494050333
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "steps": 150,
+        "exercise": "european",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 39.38127866108404,
+        "delta": -0.6693373955422407,
+        "gamma": 0.007742536494050333
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "crr"
+      },
+      "expected": {
+        "price": 39.38127866108404,
+        "delta": -0.6693373955422407,
+        "gamma": 0.007742536494050333
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "barrier": {
+          "level": 158.270857741679,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 14.04775830833583
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "barrier": {
+          "level": 158.270857741679,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 25.30890563525753
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "barrier": {
+          "level": 116.98280789602362,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 36.41001694730262
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "barrier": {
+          "level": 116.98280789602362,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 2.946646996290742
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "put",
+        "spot": 137.6268328188513,
+        "strike": 166.1545584923416,
+        "rate": -0.007101948571530212,
+        "time": 0.4931506849315068,
+        "dividendYield": 0.036502787527555966,
+        "volatility": 0.4690703559401702,
+        "observations": 6
+      },
+      "expected": 34.30677189000677
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875
+      },
+      "expected": {
+        "price": 3.6534570164520925,
+        "delta": 0.2998157420898696,
+        "gamma": 0.015703451752721857,
+        "vega": 13.467837998181887,
+        "theta": -15.878178404061542,
+        "rho": 4.8915413136413655,
+        "dividendRho": -5.79239372865695
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "price": 3.6534570164520925
+      },
+      "expected": 0.5665589689729875
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "payoff": "cash"
+      },
+      "expected": 0.20898897528953894
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "payoff": "asset"
+      },
+      "expected": 23.491374566219868
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "call",
+        "strike": 94.92327297305415,
+        "forward": 78.8585720042913,
+        "time": 0.2465753424657534,
+        "discount": 0.9860905954891792,
+        "volatility": 0.5665589689729875
+      },
+      "expected": {
+        "price": 3.653457016452099,
+        "delta": 0.29789246709846023,
+        "gamma": 0.015502627173627001,
+        "vega": 13.467837998181905
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "call",
+        "strike": 94.92327297305415,
+        "forward": 78.8585720042913,
+        "time": 0.2465753424657534,
+        "discount": 0.9860905954891792,
+        "volatility": 44.39142808587527
+      },
+      "expected": {
+        "price": 2.957111301119895,
+        "delta": 0.22982514040747698,
+        "gamma": 0.013684232280563488,
+        "vega": 0.14978530188321706
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "steps": 150,
+        "exercise": "american",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 3.6463128269556497,
+        "delta": 0.29908165611083354,
+        "gamma": 0.015744089901140304
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "steps": 150,
+        "exercise": "european",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 3.6462961706891694,
+        "delta": 0.2990786705279533,
+        "gamma": 0.015743617369919825
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 3.6462994748923494,
+        "delta": 0.29907942021283646,
+        "gamma": 0.015743770235070762
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "barrier": {
+          "level": 90.1056114093404,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 3.653457016452098
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "barrier": {
+          "level": 90.1056114093404,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 0.0
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "barrier": {
+          "level": 66.59979973733856,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 0.31937114752201756
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "barrier": {
+          "level": 66.59979973733856,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 3.3340858689300803
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "call",
+        "spot": 78.35270557333948,
+        "strike": 94.92327297305415,
+        "rate": 0.05680635632679673,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.030706746595757856,
+        "volatility": 0.5665589689729875,
+        "observations": 6
+      },
+      "expected": 1.1364494922120725
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945
+      },
+      "expected": {
+        "price": 24.40612777270207,
+        "delta": -0.5592664608853898,
+        "gamma": 0.009552327450970552,
+        "vega": 25.98384189286957,
+        "theta": -28.624613883516865,
+        "rho": -24.49822832770339,
+        "dividendRho": 18.48027901388644
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "price": 24.40612777270207
+      },
+      "expected": 0.614277080827945
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "payoff": "cash"
+      },
+      "expected": 0.6688987274722602
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "payoff": "asset"
+      },
+      "expected": 74.94779822298393
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "put",
+        "strike": 148.53358500342833,
+        "forward": 134.9797376876681,
+        "time": 0.2465753424657534,
+        "discount": 0.9844449326887045,
+        "volatility": 0.614277080827945
+      },
+      "expected": {
+        "price": 24.40612777270207,
+        "delta": -0.555252214198304,
+        "gamma": 0.009415692105859925,
+        "vega": 25.983841892869563
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "put",
+        "strike": 148.53358500342833,
+        "forward": 134.9797376876681,
+        "time": 0.2465753424657534,
+        "discount": 0.9844449326887045,
+        "volatility": 82.31982056283384
+      },
+      "expected": {
+        "price": 23.599922866179753,
+        "delta": -0.620097289044185,
+        "gamma": 0.009093864636096153,
+        "vega": 0.1845876094683622
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "steps": 150,
+        "exercise": "american",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 24.592041331906103,
+        "delta": -0.5666815095928178,
+        "gamma": 0.00983909048914354
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "steps": 150,
+        "exercise": "european",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 24.402578731812664,
+        "delta": -0.5597727937897983,
+        "gamma": 0.009585992304538458
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 24.51239397066495,
+        "delta": -0.5651263810723186,
+        "gamma": 0.009837312842123481
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "barrier": {
+          "level": 154.1125277206537,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 7.250994641067763
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "barrier": {
+          "level": 154.1125277206537,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 17.1551331316343
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "barrier": {
+          "level": 113.90925961961362,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 22.86884768750733
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "barrier": {
+          "level": 113.90925961961362,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 1.537280085194734
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "put",
+        "spot": 134.01089367013367,
+        "strike": 148.53358500342833,
+        "rate": 0.0635802290829206,
+        "time": 0.2465753424657534,
+        "dividendYield": 0.034365696896600774,
+        "volatility": 0.614277080827945,
+        "observations": 6
+      },
+      "expected": 19.85007856260547
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546
+      },
+      "expected": {
+        "price": 27.805009306938157,
+        "delta": 0.6436719315353101,
+        "gamma": 0.004934324071537236,
+        "vega": 45.61100674682547,
+        "theta": -7.6056448331807625,
+        "rho": 60.93114527140154,
+        "dividendRho": -115.77938280837543
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "price": 27.805009306938157
+      },
+      "expected": 0.5635705668710546
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "payoff": "cash"
+      },
+      "expected": 0.3133484111458174
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "payoff": "asset"
+      },
+      "expected": 58.69371489591255
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "call",
+        "strike": 98.57623172884148,
+        "forward": 100.16359681570853,
+        "time": 1.9726027397260273,
+        "discount": 0.8861332550275691,
+        "volatility": 0.5635705668710546
+      },
+      "expected": {
+        "price": 27.805009306938175,
+        "delta": 0.5859785067812949,
+        "gamma": 0.004089421726600304,
+        "vega": 45.61100674682547
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "call",
+        "strike": 98.57623172884148,
+        "forward": 100.16359681570853,
+        "time": 1.9726027397260273,
+        "discount": 0.8861332550275691,
+        "volatility": 51.38961100378963
+      },
+      "expected": {
+        "price": 26.224988633722894,
+        "delta": 0.45084082859471525,
+        "gamma": 0.004896761181447617,
+        "vega": 0.49639098534519527
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "steps": 150,
+        "exercise": "american",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 27.844282160324333,
+        "delta": 0.6440699887210233,
+        "gamma": 0.004949920340719026
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "steps": 150,
+        "exercise": "european",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 27.83662905883601,
+        "delta": 0.6437024096675146,
+        "gamma": 0.004937321027632732
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "crr"
+      },
+      "expected": {
+        "price": 27.840128698432824,
+        "delta": 0.6438976251750328,
+        "gamma": 0.004945328360187602
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "barrier": {
+          "level": 104.86362512235272,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 27.804293166467193
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "barrier": {
+          "level": 104.86362512235272,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 0.0007161404709705721
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "barrier": {
+          "level": 77.50789682956506,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 14.951517367371416
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "barrier": {
+          "level": 77.50789682956506,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 12.853491939566748
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "call",
+        "spot": 91.18576097595889,
+        "strike": 98.57623172884148,
+        "rate": 0.06128346906513035,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.013678312550538353,
+        "volatility": 0.5635705668710546,
+        "observations": 6
+      },
+      "expected": 14.138597918601167
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785
+      },
+      "expected": {
+        "price": 13.65128043219919,
+        "delta": -0.36916025516712636,
+        "gamma": 0.009700558175727918,
+        "vega": 28.012928470800524,
+        "theta": -5.394464628493639,
+        "rho": -40.752553123895936,
+        "dividendRho": 27.288276533233724
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "price": 13.65128043219919
+      },
+      "expected": 0.5212536201210785
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "payoff": "cash"
+      },
+      "expected": 0.5460262812131229
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "payoff": "asset"
+      },
+      "expected": 27.667280373973085
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "put",
+        "strike": 75.6713774186356,
+        "forward": 78.53105448786975,
+        "time": 0.9863013698630136,
+        "discount": 0.9508675156989184,
+        "volatility": 0.5212536201210785
+      },
+      "expected": {
+        "price": 13.651280432199206,
+        "delta": -0.3523100581598163,
+        "gamma": 0.008835211164385704,
+        "vega": 28.012928470800524
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "put",
+        "strike": 75.6713774186356,
+        "forward": 78.53105448786975,
+        "time": 0.9863013698630136,
+        "discount": 0.9508675156989184,
+        "volatility": 39.066150410231344
+      },
+      "expected": {
+        "price": 13.397923348265909,
+        "delta": -0.44749876674043976,
+        "gamma": 0.009750904991357856,
+        "vega": 0.3757120974525319
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "steps": 150,
+        "exercise": "american",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 14.054969806549584,
+        "delta": -0.38593806101731865,
+        "gamma": 0.010502793059255961
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "steps": 150,
+        "exercise": "european",
+        "method": "crr"
+      },
+      "expected": {
+        "price": 13.646244391846075,
+        "delta": -0.3692997858288566,
+        "gamma": 0.009732094801926263
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "crr"
+      },
+      "expected": {
+        "price": 13.890237750169234,
+        "delta": -0.38235748767712124,
+        "gamma": 0.010472698159461643
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "barrier": {
+          "level": 86.18851023294663,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 6.475587650161938
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "barrier": {
+          "level": 86.18851023294663,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 7.17569278203726
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "barrier": {
+          "level": 63.70455104174316,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 13.599399400444494
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "barrier": {
+          "level": 63.70455104174316,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 0.0518810317547036
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "put",
+        "spot": 74.94653063734489,
+        "strike": 75.6713774186356,
+        "rate": 0.05108026633354455,
+        "time": 0.9863013698630136,
+        "dividendYield": 0.0037121777250831048,
+        "volatility": 0.5212536201210785,
+        "observations": 6
+      },
+      "expected": 9.727739493843524
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342
+      },
+      "expected": {
+        "price": 42.57978525850184,
+        "delta": 0.6263742200882221,
+        "gamma": 0.00307807515475697,
+        "vega": 69.54386042953041,
+        "theta": -5.60304523936965,
+        "rho": 102.83075237669487,
+        "dividendRho": -186.8237534345615
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "price": 42.57978525850184
+      },
+      "expected": 0.5009827487533342
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "payoff": "cash"
+      },
+      "expected": 0.39587052024042435
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "payoff": "asset"
+      },
+      "expected": 94.7092638939097
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "call",
+        "strike": 131.68315388513398,
+        "forward": 143.46621362073185,
+        "time": 1.9726027397260273,
+        "discount": 0.9678036775438301,
+        "volatility": 0.5009827487533342
+      },
+      "expected": {
+        "price": 42.57978525850182,
+        "delta": 0.6601502995282472,
+        "gamma": 0.003418984396396084,
+        "vega": 69.54386042953041
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "call",
+        "strike": 131.68315388513398,
+        "forward": 143.46621362073185,
+        "time": 1.9726027397260273,
+        "discount": 0.9678036775438301,
+        "volatility": 75.74977678885469
+      },
+      "expected": {
+        "price": 47.03049854979567,
+        "delta": 0.5265762070392673,
+        "gamma": 0.0036068872432065526,
+        "vega": 0.5389563029433807
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "steps": 150,
+        "exercise": "american",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 44.363420361630986,
+        "delta": 0.6625266608172904,
+        "gamma": 0.0035438930078725943
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "steps": 150,
+        "exercise": "european",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 42.607523019919995,
+        "delta": 0.6262121802800158,
+        "gamma": 0.003101167252128368
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 43.81308454985705,
+        "delta": 0.6550785889241795,
+        "gamma": 0.00351494492225164
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "barrier": {
+          "level": 173.8827205606511,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 42.44274257240361
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "barrier": {
+          "level": 173.8827205606511,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 0.13704268609821924
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "barrier": {
+          "level": 128.52201084917692,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 23.70691552124545
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "barrier": {
+          "level": 128.52201084917692,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 18.87286973725638
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "call",
+        "spot": 151.20236570491403,
+        "strike": 131.68315388513398,
+        "rate": 0.016590276425375614,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.04321476925175566,
+        "volatility": 0.5009827487533342,
+        "observations": 6
+      },
+      "expected": 28.52600444481359
+    },
+    {
+      "model": "blackScholes",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995
+      },
+      "expected": {
+        "price": 6.5477531648044955,
+        "delta": -0.20111543036488222,
+        "gamma": 0.006142800981565382,
+        "vega": 38.4783773935211,
+        "theta": -2.71098997100433,
+        "rho": -51.74181796718654,
+        "dividendRho": 38.82570213524343
+      }
+    },
+    {
+      "model": "impliedVolatility",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "price": 6.5477531648044955
+      },
+      "expected": 0.33154469665071995
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "payoff": "cash"
+      },
+      "expected": 0.341270256764994
+    },
+    {
+      "model": "digitalOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "payoff": "asset"
+      },
+      "expected": 19.68247399911647
+    },
+    {
+      "model": "black76",
+      "input": {
+        "type": "put",
+        "strike": 76.86057206556873,
+        "forward": 101.57320852364197,
+        "time": 1.9726027397260273,
+        "discount": 0.9553259872077372,
+        "volatility": 0.33154469665071995
+      },
+      "expected": {
+        "price": 6.547753164804482,
+        "delta": -0.19377623573380787,
+        "gamma": 0.005702649636725855,
+        "vega": 38.4783773935211
+      }
+    },
+    {
+      "model": "bachelier",
+      "input": {
+        "type": "put",
+        "strike": 76.86057206556873,
+        "forward": 101.57320852364197,
+        "time": 1.9726027397260273,
+        "discount": 0.9553259872077372,
+        "volatility": 32.44713674894748
+      },
+      "expected": {
+        "price": 8.056944442379871,
+        "delta": -0.2806873065726897,
+        "gamma": 0.007219542898140932,
+        "vega": 0.46208908737048615
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "steps": 150,
+        "exercise": "american",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 6.684185316637614,
+        "delta": -0.2066761361057272,
+        "gamma": 0.006414725547494754
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "steps": 150,
+        "exercise": "european",
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 6.556280555511431,
+        "delta": -0.2013245106956606,
+        "gamma": 0.00617061073186031
+      }
+    },
+    {
+      "model": "binomialOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "steps": 150,
+        "exercise": [
+          50,
+          100
+        ],
+        "method": "jarrow-rudd"
+      },
+      "expected": {
+        "price": 6.611794993860545,
+        "delta": -0.20445461570866905,
+        "gamma": 0.006354066601019017
+      }
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "barrier": {
+          "level": 112.54653637424899,
+          "direction": "up",
+          "knock": "in"
+        }
+      },
+      "expected": 2.276308541244429
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "barrier": {
+          "level": 112.54653637424899,
+          "direction": "up",
+          "knock": "out"
+        }
+      },
+      "expected": 4.271444623560061
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "barrier": {
+          "level": 83.18657036357534,
+          "direction": "down",
+          "knock": "in"
+        }
+      },
+      "expected": 6.54775316480449
+    },
+    {
+      "model": "barrierOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "barrier": {
+          "level": 83.18657036357534,
+          "direction": "down",
+          "knock": "out"
+        }
+      },
+      "expected": 0.0
+    },
+    {
+      "model": "geometricAsianOption",
+      "input": {
+        "type": "put",
+        "spot": 97.86655336891216,
+        "strike": 76.86057206556873,
+        "rate": 0.023168703949066,
+        "time": 1.9726027397260273,
+        "dividendYield": 0.004323067373850087,
+        "volatility": 0.33154469665071995,
+        "observations": 6
+      },
+      "expected": 2.9279861844574455
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": -0.009,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.7650689123764456
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": 0,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.40571179033225024
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": 0.015,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.2616386859583347
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": 0.025,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.21797836881849703
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": 0.05,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.19231578333633484
+    },
+    {
+      "model": "sabrVolatility",
+      "input": {
+        "strike": 0.1,
+        "forward": 0.025,
+        "time": 3,
+        "alpha": 0.04,
+        "beta": 0.5,
+        "nu": 0.35,
+        "rho": -0.3,
+        "displacement": 0.01
+      },
+      "expected": 0.2146507051609835
+    },
+    {
+      "model": "blackVarianceSurface",
+      "input": {
+        "surface": {
+          "times": [
+            0.2465753424657534,
+            1.0,
+            2.0
+          ],
+          "strikes": [
+            80,
+            100,
+            120
+          ],
+          "volatilities": [
+            [
+              0.31,
+              0.26,
+              0.24
+            ],
+            [
+              0.22,
+              0.21,
+              0.21
+            ],
+            [
+              0.21,
+              0.2,
+              0.22
+            ]
+          ]
+        },
+        "time": 0.01,
+        "strike": 100
+      },
+      "expected": {
+        "volatility": 0.22,
+        "variance": 0.00048400000000000006
+      }
+    },
+    {
+      "model": "blackVarianceSurface",
+      "input": {
+        "surface": {
+          "times": [
+            0.2465753424657534,
+            1.0,
+            2.0
+          ],
+          "strikes": [
+            80,
+            100,
+            120
+          ],
+          "volatilities": [
+            [
+              0.31,
+              0.26,
+              0.24
+            ],
+            [
+              0.22,
+              0.21,
+              0.21
+            ],
+            [
+              0.21,
+              0.2,
+              0.22
+            ]
+          ]
+        },
+        "time": 0.1,
+        "strike": 90
+      },
+      "expected": {
+        "volatility": 0.2687936011143122,
+        "variance": 0.0072250000000000005
+      }
+    },
+    {
+      "model": "blackVarianceSurface",
+      "input": {
+        "surface": {
+          "times": [
+            0.2465753424657534,
+            1.0,
+            2.0
+          ],
+          "strikes": [
+            80,
+            100,
+            120
+          ],
+          "volatilities": [
+            [
+              0.31,
+              0.26,
+              0.24
+            ],
+            [
+              0.22,
+              0.21,
+              0.21
+            ],
+            [
+              0.21,
+              0.2,
+              0.22
+            ]
+          ]
+        },
+        "time": 0.75,
+        "strike": 85
+      },
+      "expected": {
+        "volatility": 0.25332605651430906,
+        "variance": 0.048130568181818184
+      }
+    },
+    {
+      "model": "blackVarianceSurface",
+      "input": {
+        "surface": {
+          "times": [
+            0.2465753424657534,
+            1.0,
+            2.0
+          ],
+          "strikes": [
+            80,
+            100,
+            120
+          ],
+          "volatilities": [
+            [
+              0.31,
+              0.26,
+              0.24
+            ],
+            [
+              0.22,
+              0.21,
+              0.21
+            ],
+            [
+              0.21,
+              0.2,
+              0.22
+            ]
+          ]
+        },
+        "time": 1.1,
+        "strike": 119
+      },
+      "expected": {
+        "volatility": 0.20409779295942693,
+        "variance": 0.045821500000000015
+      }
+    },
+    {
+      "model": "blackVarianceSurface",
+      "input": {
+        "surface": {
+          "times": [
+            0.2465753424657534,
+            1.0,
+            2.0
+          ],
+          "strikes": [
+            80,
+            100,
+            120
+          ],
+          "volatilities": [
+            [
+              0.31,
+              0.26,
+              0.24
+            ],
+            [
+              0.22,
+              0.21,
+              0.21
+            ],
+            [
+              0.21,
+              0.2,
+              0.22
+            ]
+          ]
+        },
+        "time": 2,
+        "strike": 120
+      },
+      "expected": {
+        "volatility": 0.22,
+        "variance": 0.0968
+      }
+    },
+    {
+      "model": "priceCapFloor",
+      "input": {
+        "terms": {
+          "type": "cap",
+          "schedule": [
+            "2026-01-15",
+            "2026-07-15",
+            "2027-01-15",
+            "2027-07-15",
+            "2028-01-15",
+            "2028-07-15",
+            "2029-01-15"
+          ],
+          "notional": 1000000,
+          "strike": 0.0375,
+          "model": "black",
+          "volatility": 0.24
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 9418.196098755814,
+        "vega": 54932.43216263412
+      }
+    },
+    {
+      "model": "priceCapFloor",
+      "input": {
+        "terms": {
+          "type": "floor",
+          "schedule": [
+            "2026-01-15",
+            "2026-07-15",
+            "2027-01-15",
+            "2027-07-15",
+            "2028-01-15",
+            "2028-07-15",
+            "2029-01-15"
+          ],
+          "notional": 1000000,
+          "strike": 0.0375,
+          "model": "black",
+          "volatility": 0.24
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 19762.38719043693,
+        "vega": 54932.43216263412
+      }
+    },
+    {
+      "model": "priceSwaption",
+      "input": {
+        "terms": {
+          "expiry": "2026-01-15",
+          "swap": {
+            "type": "payer",
+            "notional": 1000000,
+            "fixedRate": 0.0375,
+            "spread": 0.001,
+            "fixedSchedule": [
+              "2026-01-15",
+              "2027-01-15",
+              "2028-01-15",
+              "2029-01-15"
+            ],
+            "floatingSchedule": [
+              "2026-01-15",
+              "2026-07-15",
+              "2027-01-15",
+              "2027-07-15",
+              "2028-01-15",
+              "2028-07-15",
+              "2029-01-15"
+            ]
+          },
+          "volatility": 0.24,
+          "model": "black"
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 6944.064027331253,
+        "vega": 37736.032161662726
+      }
+    },
+    {
+      "model": "priceSwaption",
+      "input": {
+        "terms": {
+          "expiry": "2026-01-15",
+          "swap": {
+            "type": "receiver",
+            "notional": 1000000,
+            "fixedRate": 0.0375,
+            "spread": 0.001,
+            "fixedSchedule": [
+              "2026-01-15",
+              "2027-01-15",
+              "2028-01-15",
+              "2029-01-15"
+            ],
+            "floatingSchedule": [
+              "2026-01-15",
+              "2026-07-15",
+              "2027-01-15",
+              "2027-07-15",
+              "2028-01-15",
+              "2028-07-15",
+              "2029-01-15"
+            ]
+          },
+          "volatility": 0.24,
+          "model": "black"
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 12185.893311406768,
+        "vega": 37736.032161662726
+      }
+    },
+    {
+      "model": "priceCapFloor",
+      "input": {
+        "terms": {
+          "type": "cap",
+          "schedule": [
+            "2026-01-15",
+            "2026-07-15",
+            "2027-01-15",
+            "2027-07-15",
+            "2028-01-15",
+            "2028-07-15",
+            "2029-01-15"
+          ],
+          "notional": 1000000,
+          "strike": 0.0375,
+          "model": "normal",
+          "volatility": 0.01
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 11784.747032434165,
+        "vega": 1588569.690865554
+      }
+    },
+    {
+      "model": "priceCapFloor",
+      "input": {
+        "terms": {
+          "type": "floor",
+          "schedule": [
+            "2026-01-15",
+            "2026-07-15",
+            "2027-01-15",
+            "2027-07-15",
+            "2028-01-15",
+            "2028-07-15",
+            "2029-01-15"
+          ],
+          "notional": 1000000,
+          "strike": 0.0375,
+          "model": "normal",
+          "volatility": 0.01
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 22128.93812411528,
+        "vega": 1588569.690865554
+      }
+    },
+    {
+      "model": "priceSwaption",
+      "input": {
+        "terms": {
+          "expiry": "2026-01-15",
+          "swap": {
+            "type": "payer",
+            "notional": 1000000,
+            "fixedRate": 0.0375,
+            "spread": 0.001,
+            "fixedSchedule": [
+              "2026-01-15",
+              "2027-01-15",
+              "2028-01-15",
+              "2029-01-15"
+            ],
+            "floatingSchedule": [
+              "2026-01-15",
+              "2026-07-15",
+              "2027-01-15",
+              "2027-07-15",
+              "2028-01-15",
+              "2028-07-15",
+              "2029-01-15"
+            ]
+          },
+          "volatility": 0.01,
+          "model": "normal"
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 8551.565304777321,
+        "vega": 1077637.934961637
+      }
+    },
+    {
+      "model": "priceSwaption",
+      "input": {
+        "terms": {
+          "expiry": "2026-01-15",
+          "swap": {
+            "type": "receiver",
+            "notional": 1000000,
+            "fixedRate": 0.0375,
+            "spread": 0.001,
+            "fixedSchedule": [
+              "2026-01-15",
+              "2027-01-15",
+              "2028-01-15",
+              "2029-01-15"
+            ],
+            "floatingSchedule": [
+              "2026-01-15",
+              "2026-07-15",
+              "2027-01-15",
+              "2027-07-15",
+              "2028-01-15",
+              "2028-07-15",
+              "2029-01-15"
+            ]
+          },
+          "volatility": 0.01,
+          "model": "normal"
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": 13793.394588852836,
+        "vega": 1077637.934961637
+      }
+    },
+    {
+      "model": "priceFra",
+      "input": {
+        "terms": {
+          "type": "payer",
+          "notional": 1000000,
+          "fixedRate": 0.0375,
+          "start": "2026-01-15",
+          "end": "2026-07-15"
+        },
+        "curve": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.029
+        },
+        "forecast": {
+          "referenceDate": "2025-01-15",
+          "rate": 0.034
+        }
+      },
+      "expected": {
+        "npv": -1767.9877508729724,
+        "forwardRate": 0.03381854037743062,
+        "amount": -1820.010073479408
+      }
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "ACT/365F"
+      },
+      "expected": 1.0027397260273974
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "ACT/365F"
+      },
+      "expected": 0.08493150684931507
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "ACT/365F"
+      },
+      "expected": -1.0876712328767124
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "ACT/360"
+      },
+      "expected": 1.0166666666666666
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "ACT/360"
+      },
+      "expected": 0.08611111111111111
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "ACT/360"
+      },
+      "expected": -1.1027777777777779
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "ACT/ACT-ISDA"
+      },
+      "expected": 1.0013773486039375
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "ACT/ACT-ISDA"
+      },
+      "expected": 0.0846994535519126
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "ACT/ACT-ISDA"
+      },
+      "expected": -1.0869975297552212
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "30/360"
+      },
+      "expected": 1.0
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "30/360"
+      },
+      "expected": 0.08888888888888889
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "30/360"
+      },
+      "expected": -1.0888888888888888
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "30/360-US"
+      },
+      "expected": 1.0
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "30/360-US"
+      },
+      "expected": 0.08333333333333333
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "30/360-US"
+      },
+      "expected": -1.0888888888888888
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "1999-07-01",
+        "end": "2000-07-01",
+        "basis": "30E/360"
+      },
+      "expected": 1.0
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-02-29",
+        "end": "2024-03-31",
+        "basis": "30E/360"
+      },
+      "expected": 0.08611111111111111
+    },
+    {
+      "model": "yearFraction",
+      "input": {
+        "start": "2024-03-31",
+        "end": "2023-02-28",
+        "basis": "30E/360"
+      },
+      "expected": -1.0888888888888888
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "1999-04-02",
+        "calendar": "TARGET"
+      },
+      "expected": true
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2001-12-31",
+        "calendar": "TARGET"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-03-29",
+        "calendar": "TARGET"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-04-01",
+        "calendar": "TARGET"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-05-01",
+        "calendar": "TARGET"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-12-26",
+        "calendar": "TARGET"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "1977-10-24",
+        "calendar": "US-Settlement"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2021-06-18",
+        "calendar": "US-Settlement"
+      },
+      "expected": true
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2021-12-31",
+        "calendar": "US-Settlement"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2022-06-20",
+        "calendar": "US-Settlement"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2023-11-10",
+        "calendar": "US-Settlement"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-03-29",
+        "calendar": "US-Settlement"
+      },
+      "expected": true
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2026-07-03",
+        "calendar": "US-Settlement"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-03-31",
+        "calendar": "weekends"
+      },
+      "expected": false
+    },
+    {
+      "model": "isBusinessDay",
+      "input": {
+        "date": "2024-03-31",
+        "calendar": "none"
+      },
+      "expected": true
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-03-31",
+        "convention": "following",
+        "calendar": "TARGET"
+      },
+      "expected": "2024-04-02"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-03-31",
+        "convention": "modifiedFollowing",
+        "calendar": "TARGET"
+      },
+      "expected": "2024-03-28"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-04-01",
+        "convention": "preceding",
+        "calendar": "TARGET"
+      },
+      "expected": "2024-03-28"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-04-01",
+        "convention": "modifiedPreceding",
+        "calendar": "TARGET"
+      },
+      "expected": "2024-04-02"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-05-01",
+        "convention": "nearest",
+        "calendar": "TARGET"
+      },
+      "expected": "2024-05-02"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-06-15",
+        "convention": "halfMonthModifiedFollowing",
+        "calendar": "weekends"
+      },
+      "expected": "2024-06-14"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2024-07-04",
+        "convention": "unadjusted",
+        "calendar": "US-Settlement"
+      },
+      "expected": "2024-07-04"
+    },
+    {
+      "model": "adjust",
+      "input": {
+        "date": "2026-07-03",
+        "convention": "following",
+        "calendar": "US-Settlement"
+      },
+      "expected": "2026-07-06"
+    },
+    {
+      "model": "schedule",
+      "input": {
+        "start": "2024-01-30",
+        "end": "2024-05-15",
+        "tenorMonths": 1,
+        "direction": "forward"
+      },
+      "expected": [
+        "2024-01-30",
+        "2024-02-29",
+        "2024-03-30",
+        "2024-04-30",
+        "2024-05-15"
+      ]
+    },
+    {
+      "model": "schedule",
+      "input": {
+        "start": "2024-01-30",
+        "end": "2024-05-15",
+        "tenorMonths": 1
+      },
+      "expected": [
+        "2024-01-30",
+        "2024-02-15",
+        "2024-03-15",
+        "2024-04-15",
+        "2024-05-15"
+      ]
+    },
+    {
+      "model": "schedule",
+      "input": {
+        "start": "2024-03-28",
+        "end": "2024-06-30",
+        "tenorMonths": 1,
+        "direction": "forward",
+        "calendar": "TARGET",
+        "convention": "modifiedFollowing",
+        "terminationConvention": "unadjusted",
+        "endOfMonth": true
+      },
+      "expected": [
+        "2024-03-28",
+        "2024-04-30",
+        "2024-05-31",
+        "2024-06-28",
+        "2024-06-30"
+      ]
+    },
+    {
+      "model": "schedule",
+      "input": {
+        "start": "1996-08-22",
+        "end": "1997-08-31",
+        "tenorMonths": 6,
+        "calendar": "US-Settlement",
+        "convention": "modifiedFollowing",
+        "terminationConvention": "following",
+        "endOfMonth": true
+      },
+      "expected": [
+        "1996-08-22",
+        "1996-08-30",
+        "1997-02-28",
+        "1997-09-02"
+      ]
+    },
+    {
+      "model": "schedule",
+      "input": {
+        "start": "2025-01-10",
+        "end": "2027-10-20",
+        "tenorMonths": 6,
+        "calendar": "TARGET",
+        "firstDate": "2025-03-15",
+        "nextToLastDate": "2027-09-15",
+        "convention": "following"
+      },
+      "expected": [
+        "2025-01-10",
+        "2025-03-17",
+        "2025-09-15",
+        "2026-03-16",
+        "2026-09-15",
+        "2027-03-15",
+        "2027-09-15",
+        "2027-10-20"
+      ]
+    },
+    {
+      "model": "priceBond",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30/360",
+          "faceAmount": 1000,
+          "couponRate": 0.045,
+          "redemption": 100
+        },
+        "settlement": "2026-04-22",
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.033
+        }
+      },
+      "expected": {
+        "npv": 1050.9843446256134,
+        "settlementValue": 1051.1744028132202,
+        "cleanPrice": 104.09244028132201,
+        "dirtyPrice": 105.11744028132202,
+        "accruedInterest": 1.0250000000000092
+      }
+    },
+    {
+      "model": "priceBondFromYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30/360",
+          "faceAmount": 1000,
+          "couponRate": 0.045,
+          "redemption": 100
+        },
+        "settlement": "2026-04-22",
+        "yieldRate": 0.0375
+      },
+      "expected": {
+        "cleanPrice": 102.61023538543695,
+        "dirtyPrice": 103.63523538543696,
+        "macaulayDuration": 3.4821548393309656,
+        "modifiedDuration": 3.418066099956776,
+        "convexity": 13.986119279399237
+      }
+    },
+    {
+      "model": "bondYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30/360",
+          "faceAmount": 1000,
+          "couponRate": 0.045,
+          "redemption": 100
+        },
+        "settlement": "2026-04-22",
+        "cleanPrice": 102.61023538543695
+      },
+      "expected": 0.03750000000000025
+    },
+    {
+      "model": "priceBond",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/365F",
+          "faceAmount": 100,
+          "couponRate": 0,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": -0.003
+        }
+      },
+      "expected": {
+        "npv": 101.14236614192977,
+        "settlementValue": 101.14236614192977,
+        "cleanPrice": 101.14236614192978,
+        "dirtyPrice": 101.14236614192978,
+        "accruedInterest": 0.0
+      }
+    },
+    {
+      "model": "priceBondFromYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/365F",
+          "faceAmount": 100,
+          "couponRate": 0,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "yieldRate": -0.015
+      },
+      "expected": {
+        "cleanPrice": 105.8893809783494,
+        "dirtyPrice": 105.8893809783494,
+        "macaulayDuration": 3.786301369863013,
+        "modifiedDuration": 3.8439607815868153,
+        "convexity": 18.67853274579561
+      }
+    },
+    {
+      "model": "bondYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/365F",
+          "faceAmount": 100,
+          "couponRate": 0,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "cleanPrice": 105.8893809783494
+      },
+      "expected": -0.014999999999999977
+    },
+    {
+      "model": "priceBond",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-04-30",
+            "2020-07-31",
+            "2020-10-31",
+            "2021-01-31",
+            "2021-04-30",
+            "2021-07-31",
+            "2021-10-31",
+            "2022-01-31",
+            "2022-04-30",
+            "2022-07-31",
+            "2022-10-31",
+            "2023-01-31",
+            "2023-04-30",
+            "2023-07-31",
+            "2023-10-31",
+            "2024-01-31",
+            "2024-04-30",
+            "2024-07-31",
+            "2024-10-31",
+            "2025-01-31",
+            "2025-04-30",
+            "2025-07-31",
+            "2025-10-31",
+            "2026-01-31",
+            "2026-04-30",
+            "2026-07-31",
+            "2026-10-31",
+            "2027-01-31",
+            "2027-04-30",
+            "2027-07-31",
+            "2027-10-31",
+            "2028-01-31",
+            "2028-04-30",
+            "2028-07-31",
+            "2028-10-31",
+            "2029-01-31",
+            "2029-04-30",
+            "2029-07-31",
+            "2029-10-31",
+            "2030-01-31"
+          ],
+          "frequency": 4,
+          "dayCount": "ACT/360",
+          "faceAmount": 10000,
+          "couponRate": 0.026,
+          "redemption": 101.5
+        },
+        "settlement": "2026-04-23",
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.041
+        }
+      },
+      "expected": {
+        "npv": 9667.321567536705,
+        "settlementValue": 9670.57987144696,
+        "cleanPrice": 96.11357649224739,
+        "dirtyPrice": 96.70579871446961,
+        "accruedInterest": 0.5922222222222162
+      }
+    },
+    {
+      "model": "priceBondFromYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-04-30",
+            "2020-07-31",
+            "2020-10-31",
+            "2021-01-31",
+            "2021-04-30",
+            "2021-07-31",
+            "2021-10-31",
+            "2022-01-31",
+            "2022-04-30",
+            "2022-07-31",
+            "2022-10-31",
+            "2023-01-31",
+            "2023-04-30",
+            "2023-07-31",
+            "2023-10-31",
+            "2024-01-31",
+            "2024-04-30",
+            "2024-07-31",
+            "2024-10-31",
+            "2025-01-31",
+            "2025-04-30",
+            "2025-07-31",
+            "2025-10-31",
+            "2026-01-31",
+            "2026-04-30",
+            "2026-07-31",
+            "2026-10-31",
+            "2027-01-31",
+            "2027-04-30",
+            "2027-07-31",
+            "2027-10-31",
+            "2028-01-31",
+            "2028-04-30",
+            "2028-07-31",
+            "2028-10-31",
+            "2029-01-31",
+            "2029-04-30",
+            "2029-07-31",
+            "2029-10-31",
+            "2030-01-31"
+          ],
+          "frequency": 4,
+          "dayCount": "ACT/360",
+          "faceAmount": 10000,
+          "couponRate": 0.026,
+          "redemption": 101.5
+        },
+        "settlement": "2026-04-23",
+        "yieldRate": 0.049
+      },
+      "expected": {
+        "cleanPrice": 93.25509252846027,
+        "dirtyPrice": 93.84731475068249,
+        "macaulayDuration": 3.6286989202495024,
+        "modifiedDuration": 3.584785300320575,
+        "convexity": 14.22075155163072
+      }
+    },
+    {
+      "model": "bondYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-04-30",
+            "2020-07-31",
+            "2020-10-31",
+            "2021-01-31",
+            "2021-04-30",
+            "2021-07-31",
+            "2021-10-31",
+            "2022-01-31",
+            "2022-04-30",
+            "2022-07-31",
+            "2022-10-31",
+            "2023-01-31",
+            "2023-04-30",
+            "2023-07-31",
+            "2023-10-31",
+            "2024-01-31",
+            "2024-04-30",
+            "2024-07-31",
+            "2024-10-31",
+            "2025-01-31",
+            "2025-04-30",
+            "2025-07-31",
+            "2025-10-31",
+            "2026-01-31",
+            "2026-04-30",
+            "2026-07-31",
+            "2026-10-31",
+            "2027-01-31",
+            "2027-04-30",
+            "2027-07-31",
+            "2027-10-31",
+            "2028-01-31",
+            "2028-04-30",
+            "2028-07-31",
+            "2028-10-31",
+            "2029-01-31",
+            "2029-04-30",
+            "2029-07-31",
+            "2029-10-31",
+            "2030-01-31"
+          ],
+          "frequency": 4,
+          "dayCount": "ACT/360",
+          "faceAmount": 10000,
+          "couponRate": 0.026,
+          "redemption": 101.5
+        },
+        "settlement": "2026-04-23",
+        "cleanPrice": 93.25509252846027
+      },
+      "expected": 0.0490000000000001
+    },
+    {
+      "model": "priceBond",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30E/360",
+          "faceAmount": 500,
+          "couponRate": 0.08,
+          "redemption": 100
+        },
+        "settlement": "2026-04-21",
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.01
+        }
+      },
+      "expected": {
+        "npv": 638.2129677537239,
+        "settlementValue": 638.2304532800382,
+        "cleanPrice": 125.84609065600765,
+        "dirtyPrice": 127.64609065600764,
+        "accruedInterest": 1.8000000000000014
+      }
+    },
+    {
+      "model": "priceBondFromYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30E/360",
+          "faceAmount": 500,
+          "couponRate": 0.08,
+          "redemption": 100
+        },
+        "settlement": "2026-04-21",
+        "yieldRate": -0.0035
+      },
+      "expected": {
+        "cleanPrice": 131.75925517857564,
+        "dirtyPrice": 133.55925517857565,
+        "macaulayDuration": 3.353831603634972,
+        "modifiedDuration": 3.3597110980565708,
+        "convexity": 13.847958341523457
+      }
+    },
+    {
+      "model": "bondYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2020-07-31",
+            "2021-01-31",
+            "2021-07-31",
+            "2022-01-31",
+            "2022-07-31",
+            "2023-01-31",
+            "2023-07-31",
+            "2024-01-31",
+            "2024-07-31",
+            "2025-01-31",
+            "2025-07-31",
+            "2026-01-31",
+            "2026-07-31",
+            "2027-01-31",
+            "2027-07-31",
+            "2028-01-31",
+            "2028-07-31",
+            "2029-01-31",
+            "2029-07-31",
+            "2030-01-31"
+          ],
+          "frequency": 2,
+          "dayCount": "30E/360",
+          "faceAmount": 500,
+          "couponRate": 0.08,
+          "redemption": 100
+        },
+        "settlement": "2026-04-21",
+        "cleanPrice": 131.75925517857564
+      },
+      "expected": -0.003500000000000103
+    },
+    {
+      "model": "priceBond",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/ACT-ISDA",
+          "faceAmount": 250,
+          "couponRate": 0.031,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.044
+        }
+      },
+      "expected": {
+        "npv": 239.70395954777953,
+        "settlementValue": 239.70395954777953,
+        "cleanPrice": 95.21062491500221,
+        "dirtyPrice": 95.88158381911181,
+        "accruedInterest": 0.6709589041095976
+      }
+    },
+    {
+      "model": "priceBondFromYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/ACT-ISDA",
+          "faceAmount": 250,
+          "couponRate": 0.031,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "yieldRate": 0.0
+      },
+      "expected": {
+        "cleanPrice": 111.72904109589041,
+        "dirtyPrice": 112.4,
+        "macaulayDuration": 3.618081218180234,
+        "modifiedDuration": 3.618081218180234,
+        "convexity": 17.067336334115385
+      }
+    },
+    {
+      "model": "bondYield",
+      "input": {
+        "terms": {
+          "schedule": [
+            "2020-01-31",
+            "2021-01-31",
+            "2022-01-31",
+            "2023-01-31",
+            "2024-01-31",
+            "2025-01-31",
+            "2026-01-31",
+            "2027-01-31",
+            "2028-01-31",
+            "2029-01-31",
+            "2030-01-31"
+          ],
+          "frequency": 1,
+          "dayCount": "ACT/ACT-ISDA",
+          "faceAmount": 250,
+          "couponRate": 0.031,
+          "redemption": 100
+        },
+        "settlement": "2026-04-20",
+        "cleanPrice": 111.72904109589041
+      },
+      "expected": 4.9022481513713344e-17
+    },
+    {
+      "model": "priceSwap",
+      "input": {
+        "terms": {
+          "type": "payer",
+          "fixedRate": 0.03,
+          "notional": 1000,
+          "spread": 0,
+          "fixedSchedule": [
+            "2026-04-20",
+            "2027-04-20",
+            "2028-04-20",
+            "2029-04-20",
+            "2030-04-20",
+            "2031-04-20",
+            "2032-04-20",
+            "2033-04-20"
+          ],
+          "floatingSchedule": [
+            "2026-04-20",
+            "2026-10-20",
+            "2027-04-20",
+            "2027-10-20",
+            "2028-04-20",
+            "2028-10-20",
+            "2029-04-20",
+            "2029-10-20",
+            "2030-04-20",
+            "2030-10-20",
+            "2031-04-20",
+            "2031-10-20",
+            "2032-04-20",
+            "2032-10-20",
+            "2033-04-20"
+          ]
+        },
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.035
+        },
+        "forecast": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.035
+        }
+      },
+      "expected": {
+        "npv": 34.45207458386503,
+        "fairRate": 0.03564808229608231,
+        "fairSpread": -0.005517612769690243,
+        "fixedLegNPV": -182.99348050095927,
+        "floatingLegNPV": 217.4455550848243,
+        "fixedLegBPS": -0.6099782683365303,
+        "floatingLegBPS": 0.6244018205322364
+      }
+    },
+    {
+      "model": "priceSwap",
+      "input": {
+        "terms": {
+          "type": "receiver",
+          "fixedRate": 0.06,
+          "notional": 1000,
+          "spread": 0.001,
+          "fixedSchedule": [
+            "2026-04-20",
+            "2027-04-20",
+            "2028-04-20",
+            "2029-04-20",
+            "2030-04-20",
+            "2031-04-20",
+            "2032-04-20",
+            "2033-04-20"
+          ],
+          "floatingSchedule": [
+            "2026-04-20",
+            "2026-10-20",
+            "2027-04-20",
+            "2027-10-20",
+            "2028-04-20",
+            "2028-10-20",
+            "2029-04-20",
+            "2029-10-20",
+            "2030-04-20",
+            "2030-10-20",
+            "2031-04-20",
+            "2031-10-20",
+            "2032-04-20",
+            "2032-10-20",
+            "2033-04-20"
+          ]
+        },
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.03
+        },
+        "forecast": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.05
+        }
+      },
+      "expected": {
+        "npv": 49.28026588513234,
+        "fairRate": 0.05207592688402776,
+        "fairSpread": 0.008750797056350765,
+        "fixedLegNPV": 373.1434465373631,
+        "floatingLegNPV": -323.86318065223077,
+        "fixedLegBPS": 0.6219057442289379,
+        "floatingLegBPS": -0.6358090081168309
+      }
+    },
+    {
+      "model": "priceSwap",
+      "input": {
+        "terms": {
+          "type": "payer",
+          "fixedRate": -0.005,
+          "notional": 1000,
+          "spread": -0.002,
+          "fixedSchedule": [
+            "2026-10-20",
+            "2027-10-20",
+            "2028-10-20",
+            "2029-10-20",
+            "2030-10-20",
+            "2031-10-20",
+            "2032-10-20",
+            "2033-10-20"
+          ],
+          "floatingSchedule": [
+            "2026-10-20",
+            "2027-04-20",
+            "2027-10-20",
+            "2028-04-20",
+            "2028-10-20",
+            "2029-04-20",
+            "2029-10-20",
+            "2030-04-20",
+            "2030-10-20",
+            "2031-04-20",
+            "2031-10-20",
+            "2032-04-20",
+            "2032-10-20",
+            "2033-04-20",
+            "2033-10-20"
+          ]
+        },
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": -0.003
+        },
+        "forecast": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.002
+        }
+      },
+      "expected": {
+        "npv": 35.28682615694269,
+        "fairRate": -2.677751420554573e-05,
+        "fairSpread": -0.006904938338689887,
+        "fixedLegNPV": 35.476822379992285,
+        "floatingLegNPV": -0.18999622304959424,
+        "fixedLegBPS": -0.7095364475998452,
+        "floatingLegBPS": 0.719414266201924
+      }
+    },
+    {
+      "model": "priceSwap",
+      "input": {
+        "terms": {
+          "type": "receiver",
+          "fixedRate": 0.0525,
+          "notional": 1000,
+          "spread": 0.0,
+          "fixedSchedule": [
+            "2027-10-20",
+            "2028-10-20",
+            "2029-10-20",
+            "2030-10-20",
+            "2031-10-20",
+            "2032-10-20",
+            "2033-10-20",
+            "2034-10-20"
+          ],
+          "floatingSchedule": [
+            "2027-10-20",
+            "2028-04-20",
+            "2028-10-20",
+            "2029-04-20",
+            "2029-10-20",
+            "2030-04-20",
+            "2030-10-20",
+            "2031-04-20",
+            "2031-10-20",
+            "2032-04-20",
+            "2032-10-20",
+            "2033-04-20",
+            "2033-10-20",
+            "2034-04-20",
+            "2034-10-20"
+          ]
+        },
+        "curve": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.044
+        },
+        "forecast": {
+          "referenceDate": "2026-04-20",
+          "rate": 0.032
+        }
+      },
+      "expected": {
+        "npv": 109.51824728374982,
+        "fairRate": 0.03264332691633925,
+        "fairSpread": 0.01935323071631654,
+        "fixedLegNPV": 289.5604897241354,
+        "floatingLegNPV": -180.04224244038556,
+        "fixedLegBPS": 0.5515437899507342,
+        "floatingLegBPS": -0.5658912916871081
+      }
+    },
+    {
+      "model": "discountCurve",
+      "input": {
+        "referenceDate": "2026-04-20",
+        "dates": [
+          "2026-04-20",
+          "2026-05-20",
+          "2026-08-20",
+          "2026-10-20",
+          "2027-04-20",
+          "2027-07-20",
+          "2028-01-20",
+          "2028-04-20",
+          "2029-04-20",
+          "2030-11-20",
+          "2031-04-20"
+        ],
+        "nodes": [
+          {
+            "date": "2026-10-20",
+            "discount": 0.98
+          },
+          {
+            "date": "2028-04-20",
+            "discount": 0.91
+          },
+          {
+            "date": "2031-04-20",
+            "discount": 0.8
+          }
+        ]
+      },
+      "expected": [
+        1.0,
+        0.9966935591224956,
+        0.9866218224890848,
+        0.98,
+        0.9561741578699249,
+        0.9444793460623024,
+        0.9212678787411349,
+        0.91,
+        0.8717479281498153,
+        0.8143397985774281,
+        0.8
+      ]
+    },
+    {
+      "model": "discountCurve",
+      "input": {
+        "referenceDate": "2026-04-20",
+        "dates": [
+          "2026-04-20",
+          "2026-05-20",
+          "2026-08-20",
+          "2026-10-20",
+          "2027-04-20",
+          "2027-07-20",
+          "2028-01-20",
+          "2028-04-20",
+          "2029-04-20",
+          "2030-11-20",
+          "2031-04-20"
+        ],
+        "nodes": [
+          {
+            "date": "2026-10-20",
+            "discount": 1.01
+          },
+          {
+            "date": "2028-04-20",
+            "discount": 1.02
+          },
+          {
+            "date": "2031-04-20",
+            "discount": 0.98
+          }
+        ]
+      },
+      "expected": [
+        1.0,
+        1.001632532912514,
+        1.0066556046521125,
+        1.01,
+        1.0133102469804478,
+        1.01496943671701,
+        1.0183325867064852,
+        1.02,
+        1.0064884752993455,
+        0.9854213232330248,
+        0.98
+      ]
+    },
+    {
+      "model": "bootstrapCurve",
+      "input": {
+        "referenceDate": "2026-04-20",
+        "dates": [
+          "2026-04-20",
+          "2026-05-20",
+          "2026-08-20",
+          "2026-10-20",
+          "2027-04-20",
+          "2027-07-20",
+          "2028-01-20",
+          "2028-04-20",
+          "2029-04-20",
+          "2030-11-20",
+          "2031-04-20"
+        ],
+        "quotes": [
+          {
+            "type": "deposit",
+            "maturity": "2026-07-20",
+            "rate": 0.025
+          },
+          {
+            "type": "deposit",
+            "maturity": "2026-10-20",
+            "rate": 0.028
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20"
+            ],
+            "rate": 0.033
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20",
+              "2029-04-20",
+              "2030-04-20",
+              "2031-04-20"
+            ],
+            "rate": 0.039
+          }
+        ]
+      },
+      "expected": [
+        1.0,
+        0.9979253768308975,
+        0.9911007490408777,
+        0.985966411410918,
+        0.9694553612398148,
+        0.9613038129975177,
+        0.9450303682963711,
+        0.9370841946553775,
+        0.8980826935852447,
+        0.839517161994145,
+        0.8248818664228356
+      ]
+    },
+    {
+      "model": "bootstrapCurve",
+      "input": {
+        "referenceDate": "2026-04-20",
+        "dates": [
+          "2026-04-20",
+          "2026-05-20",
+          "2026-08-20",
+          "2026-10-20",
+          "2027-04-20",
+          "2027-07-20",
+          "2028-01-20",
+          "2028-04-20",
+          "2029-04-20",
+          "2030-11-20",
+          "2031-04-20"
+        ],
+        "quotes": [
+          {
+            "type": "deposit",
+            "maturity": "2026-07-20",
+            "rate": -0.01
+          },
+          {
+            "type": "deposit",
+            "maturity": "2026-10-20",
+            "rate": -0.007
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20"
+            ],
+            "rate": -0.002
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20",
+              "2029-04-20",
+              "2030-04-20",
+              "2031-04-20"
+            ],
+            "rate": 0.003
+          }
+        ]
+      },
+      "expected": [
+        1.0,
+        1.0008347365512267,
+        1.002883439520379,
+        1.0035710402850142,
+        1.0037186204264863,
+        1.0037924186354221,
+        1.0039416535698047,
+        1.0040154681772073,
+        0.9976549914541296,
+        0.9876479119955972,
+        0.985054664341014
+      ]
+    },
+    {
+      "model": "bootstrapCurve",
+      "input": {
+        "referenceDate": "2026-04-20",
+        "dates": [
+          "2026-04-20",
+          "2026-05-20",
+          "2026-08-20",
+          "2026-10-20",
+          "2027-04-20",
+          "2027-07-20",
+          "2028-01-20",
+          "2028-04-20",
+          "2029-04-20",
+          "2030-11-20",
+          "2031-04-20"
+        ],
+        "quotes": [
+          {
+            "type": "deposit",
+            "maturity": "2026-07-20",
+            "rate": 0.08
+          },
+          {
+            "type": "deposit",
+            "maturity": "2026-10-20",
+            "rate": 0.078
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20"
+            ],
+            "rate": 0.05
+          },
+          {
+            "type": "swap",
+            "schedule": [
+              "2026-04-20",
+              "2027-04-20",
+              "2028-04-20",
+              "2029-04-20",
+              "2030-04-20",
+              "2031-04-20"
+            ],
+            "rate": 0.04
+          }
+        ]
+      },
+      "expected": [
+        1.0,
+        0.9934215787314492,
+        0.9739681284228063,
+        0.9618621651519005,
+        0.9434402351503661,
+        0.9343620043347876,
+        0.9162720323395617,
+        0.9074552268976016,
+        0.8786776304991031,
+        0.8348881043656938,
+        0.8238313179340696
+      ]
+    }
+  ]
+}

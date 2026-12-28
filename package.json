@@ -1,0 +1,57 @@
+{
+  "name": "quantlib-typescript",
+  "version": "0.1.0",
+  "description": "Price options, bonds and swaps and measure portfolio risk with native TypeScript, market calendars and calibrated yield curves.",
+  "keywords": [
+    "quantlib",
+    "finance",
+    "options",
+    "derivatives",
+    "fixed-income",
+    "monte-carlo",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "quantlib-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "FEATURES.md",
+    "reference/*.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.types.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:parity": "npm run build && node reference/compare.mjs",
+    "test:live": "npm run build && node reference/compare.mjs --live",
+    "test:package": "node scripts/package.mjs",
+    "demo": "npm run build && node examples/portfolio.mjs",
+    "coverage": "npm run build && node --experimental-test-coverage --test-coverage-include='dist/*.js' --test test/*.test.mjs",
+    "format": "prettier --write src test examples reference/*.mjs scripts package.json tsconfig*.json",
+    "lint": "prettier --check src test examples reference/*.mjs scripts package.json tsconfig*.json",
+    "prepack": "npm run build",
+    "check": "npm test && npm run typecheck && npm run lint && node reference/compare.mjs && npm run test:package",
+    "test:browser": "npm run build && node reference/compare.mjs --browser"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "prettier": ">=3",
+    "typescript": ">=5.7"
+  }
+}

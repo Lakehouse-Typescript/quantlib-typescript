@@ -1,0 +1,45 @@
+[
+  {
+    "model": "blackScholes",
+    "input": { "type": "call", "spot": 100, "strike": 100, "time": 1, "rate": 0.05, "volatility": 0.2 }
+  },
+  {
+    "model": "binomialOption",
+    "input": {
+      "type": "put",
+      "exercise": "american",
+      "steps": 500,
+      "spot": 100,
+      "strike": 100,
+      "time": 1,
+      "rate": 0.05,
+      "volatility": 0.2
+    }
+  },
+  {
+    "model": "priceBond",
+    "input": {
+      "terms": {
+        "schedule": ["2026-01-15", "2026-07-15", "2027-01-15"],
+        "couponRate": 0.04,
+        "faceAmount": 1000
+      },
+      "curve": { "referenceDate": "2026-01-15", "rate": 0.035 }
+    }
+  },
+  {
+    "model": "pricePortfolio",
+    "input": {
+      "spot": 100,
+      "rate": 0.05,
+      "shares": -64,
+      "positions": [
+        { "id": "Call", "quantity": 100, "type": "call", "strike": 100, "time": 1, "volatility": 0.2 }
+      ],
+      "scenarios": [
+        { "name": "Spot up 5%", "spotChange": 0.05 },
+        { "name": "Vol up 2 points", "volatilityShift": 0.02 }
+      ]
+    }
+  }
+]
