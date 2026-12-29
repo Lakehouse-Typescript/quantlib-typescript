@@ -1,5 +1,6 @@
 export * from "./dates.js";
 export * from "./curves.js";
+export * from "./repayments.js";
 export * from "./bonds.js";
 export * from "./swaps.js";
 export * from "./derivatives.js";

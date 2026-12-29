@@ -12,11 +12,36 @@ Use decimal rates and annualized volatility, a consistent currency for each valu
 | Market data | `blackVarianceSurface`, `sabrVolatility`, `priceEuropean`, `priceForward` | Strike and tenor interpolation, shifted lognormal SABR, dated equity or FX carry |
 | Dates | `schedule`, `adjust`, `yearFraction` and [calendar utilities](reference/dates.md) | TARGET, US Settlement, weekends, every day or custom overrides |
 | Curves | `flatCurve`, `discountCurve`, `bootstrapCurve` | Flat rates, log-linear discounts and single-curve deposit and par swap calibration |
+| Loan repayments | [`repaymentCashflows`, `presentValue`](#loan-repayments) | Exact principal and interest by due date, discounted in currency units |
 | Fixed income | `priceBond`, `priceBondFromYield`, `bondYield`, `priceSwap` | Fixed coupons and bullet redemption, fixed-for-floating swaps with optional separate forecasts |
 | Rates derivatives | `priceFra`, `priceCapFloor`, `priceSwaption` | Simple forwards, Black or normal volatility, physical swaptions |
 | Numerics | `normalPdf`, `normalCdf`, `solveRoot` | Standard normal density and probabilities, bracketed bisection for continuous functions |
 
 See the [options guide](reference/options.md) for sensitivities and scenario units. The [rates guide](reference/rates.md) describes coupons, compounding, discount factors, yield and duration. All examples use illustrative inputs.
+
+## Loan repayments
+
+Pass `bank.loans.repaymentRows(loanId)` from [Fineract](https://github.com/Lakehouse-Typescript/fineract-typescript) directly to `repaymentCashflows`. This example builds equivalent rows for a USD 300 loan with three monthly payments of USD 103.
+
+```ts
+import { flatCurve, presentValue, repaymentCashflows, schedule } from "quantlib-typescript";
+
+const start = "2026-01-31";
+const dates = schedule({
+  start, end: "2026-04-30", tenorMonths: 1, direction: "forward", endOfMonth: true,
+});
+const rows = dates.slice(1).map((dueDate) => ({
+  dueDate, currencyCode: "USD", decimalPlaces: 2,
+  principalMinor: 10_000, interestMinor: 300, totalMinor: 10_300,
+}));
+const receipts = repaymentCashflows(rows);
+console.log(receipts.principalMinor, receipts.interestMinor); // 30000n 900n
+const curve = flatCurve(start, 0);
+console.log(presentValue(receipts.cashflows, curve)); // 309
+console.log(presentValue(receipts.cashflows, curve, "2026-02-28")); // 206
+```
+
+Use a nonempty iterable of scheduled repayments in one currency and scale (0 to 6 decimal places). Supply nonnegative safe integers or `bigint` amounts. An optional `totalMinor` checks that principal and interest add up. The report combines payments due on the same date, sorts them chronologically and keeps exact `bigint` totals for each date and the full schedule. Each cash flow's `amount` is a floating-point value in major currency units. Valuation includes payments strictly after settlement and uses the contractual amounts, including for loans with a payment history.
 
 ## Early exercise
 

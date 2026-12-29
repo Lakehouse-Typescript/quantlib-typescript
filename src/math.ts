@@ -1,3 +1,19 @@
+/** Neumaier summation retains small payments when larger opposing flows cancel. */
+export class CompensatedSum {
+  private sum = 0;
+  private correction = 0;
+
+  add(term: number): void {
+    const next = this.sum + term;
+    this.correction += Math.abs(this.sum) >= Math.abs(term) ? this.sum - next + term : term - next + this.sum;
+    this.sum = next;
+  }
+
+  get value(): number {
+    return this.sum + this.correction;
+  }
+}
+
 export function finite(value: number, name: string): number {
   if (!Number.isFinite(value)) throw new RangeError(`${name} must be finite`);
   return value;

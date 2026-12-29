@@ -1,6 +1,6 @@
 import { accrualPeriods, type AccrualPeriod, type CashFlow, type YieldCurve } from "./curves.js";
 import { validateDate, type BusinessDayConvention, type Calendar, type DayCount } from "./dates.js";
-import { finite, positive } from "./math.js";
+import { CompensatedSum, finite, positive } from "./math.js";
 
 export interface SwapTerms {
   /** A payer pays the fixed leg and receives the floating leg. */
@@ -71,7 +71,7 @@ export function priceSwap(
   const floatingDayCount = terms.floatingDayCount ?? "ACT/360";
 
   function leg(periods: AccrualPeriod[], direction: number, coupon: (p: AccrualPeriod) => number) {
-    let npv = 0;
+    const npv = new CompensatedSum();
     let annuity = 0;
     const flows: SwapCashFlow[] = [];
     for (const period of periods) {
@@ -81,12 +81,12 @@ export function priceSwap(
       const scale = direction * notional * period.accrual;
       const amount = finite(scale * rate, "swap coupon");
       const presentValue = finite(amount * df, "swap coupon present value");
-      npv += presentValue;
+      npv.add(presentValue);
       annuity += scale * df;
       flows.push({ ...period, rate, amount, presentValue });
     }
     if (!annuity) throw new RangeError("Both swap legs need an outstanding payment");
-    return { npv: finite(npv, "leg NPV"), annuity: finite(annuity, "leg annuity"), flows };
+    return { npv: finite(npv.value, "leg NPV"), annuity: finite(annuity, "leg annuity"), flows };
   }
 
   const fixed = leg(

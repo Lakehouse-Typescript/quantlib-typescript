@@ -6,7 +6,7 @@ import {
   type Calendar,
   type DayCount,
 } from "./dates.js";
-import { finite, nonNegative, positive, solveRoot } from "./math.js";
+import { CompensatedSum, finite, nonNegative, positive, solveRoot } from "./math.js";
 
 /** A positive integer denotes the number of compounding periods per year. */
 export type Compounding = "continuous" | "simple" | number;
@@ -280,10 +280,17 @@ export function presentValue(
 ): number {
   if (validateDate(settlement) < curve.referenceDate)
     throw new RangeError("Settlement precedes curve reference date");
-  let value = 0;
+  const discounts = new Map<string, number>();
+  const sum = new CompensatedSum();
   for (const { date, amount } of cashflows) {
     finite(amount, "cash flow");
-    if (validateDate(date) > settlement) value += amount * curve.discount(date);
+    let discount = discounts.get(date);
+    if (discount === undefined) {
+      discount = validateDate(date) > settlement ? curve.discount(date) : 0;
+      discounts.set(date, discount);
+    }
+    sum.add(amount * discount);
   }
+  const value = sum.value;
   return value === 0 ? 0 : finite(value / curve.discount(settlement), "present value");
 }
