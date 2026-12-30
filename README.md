@@ -4,7 +4,7 @@ Build a yield curve from market quotes, price a bond or swap, and see how a chan
 
 This independent TypeScript implementation of [QuantLib](https://www.quantlib.org/) includes Black–Scholes pricing, Monte Carlo simulation and a command-line tool that reads JSON.
 
-Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/quantlib-typescript/blob/main/FEATURES.md) · [Bond and CLI examples](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 20+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/quantlib-typescript/blob/main/FEATURES.md) · [Bond and CLI examples](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
 <a id="try-it-locally"></a>
 
@@ -39,3 +39,9 @@ Time is in years. Rates are decimals, so `0.05` means 5% a year with continuous 
 [Option pricing](reference/options.md) · [Curves and bonds](reference/rates.md) · [Market calendars](reference/dates.md) · [Verification](reference/README.md)
 
 Use `npm run check` to verify the build and `npm pack` to create an installable archive. For valuation research, validate conventions and calibration against your instruments.
+
+## Command line
+
+After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `quantlib-ts`.
+
+Run `node dist/cli.js batch examples/batch.json` to price several requests together. Each item names a model and gives its inputs, so you can rerun a single request with the corresponding model command.
