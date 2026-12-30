@@ -68,3 +68,21 @@ blackScholes({ type: "call", strike: 100, time: 1, volatility: 0.2, rate: 0.05 }
 digitalOption({ ...option, payoff: "asset", cash: 1 });
 // @ts-expect-error day-count conventions are explicit
 schedule({ start: "2026-01-01", end: "2027-01-01", tenorMonths: 3, convention: "forward" });
+
+import { repaymentBalances, type RepaymentBalance, type ServicedRepaymentRow } from "quantlib-typescript";
+const installment: ServicedRepaymentRow = {
+  currencyCode: "KWD",
+  decimalPlaces: 3,
+  dueDate: "2028-02-29",
+  principalMinor: 101n,
+  interestMinor: 3,
+  principalPaidMinor: 0,
+  interestPaidMinor: 3n,
+};
+const portfolioBalances: RepaymentBalance[] = repaymentBalances([installment] as const);
+const allocated: bigint | undefined = portfolioBalances[0]?.paid.totalMinor;
+void allocated;
+// @ts-expect-error Each installment needs a principal and interest allocation.
+repaymentBalances([
+  { currencyCode: "JPY", decimalPlaces: 0, dueDate: "2028-02-29", principalMinor: 1, interestMinor: 0 },
+]);

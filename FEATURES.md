@@ -12,7 +12,7 @@ Use decimal rates and annualized volatility, a consistent currency for each valu
 | Market data | `blackVarianceSurface`, `sabrVolatility`, `priceEuropean`, `priceForward` | Strike and tenor interpolation, shifted lognormal SABR, dated equity or FX carry |
 | Dates | `schedule`, `adjust`, `yearFraction` and [calendar utilities](reference/dates.md) | TARGET, US Settlement, weekends, every day or custom overrides |
 | Curves | `flatCurve`, `discountCurve`, `bootstrapCurve` | Flat rates, log-linear discounts and single-curve deposit and par swap calibration |
-| Loan repayments | [`repaymentCashflows`, `presentValue`](#loan-repayments) | Exact principal and interest by due date, discounted in currency units |
+| Loan repayments | [`repaymentCashflows`, `repaymentBalances`, `presentValue`](#loan-repayments) | Exact principal and interest by due date, discounted in currency units |
 | Fixed income | `priceBond`, `priceBondFromYield`, `bondYield`, `priceSwap` | Fixed coupons and bullet redemption, fixed-for-floating swaps with optional separate forecasts |
 | Rates derivatives | `priceFra`, `priceCapFloor`, `priceSwaption` | Simple forwards, Black or normal volatility, physical swaptions |
 | Numerics | `normalPdf`, `normalCdf`, `solveRoot` | Standard normal density and probabilities, bracketed bisection for continuous functions |
@@ -42,6 +42,27 @@ console.log(presentValue(receipts.cashflows, curve, "2026-02-28")); // 206
 ```
 
 Use a nonempty iterable of scheduled repayments in one currency and scale (0 to 6 decimal places). Supply nonnegative safe integers or `bigint` amounts. An optional `totalMinor` checks that principal and interest add up. The report combines payments due on the same date, sorts them chronologically and keeps exact `bigint` totals for each date and the full schedule. Each cash flow's `amount` is a floating-point value in major currency units. Valuation includes payments strictly after settlement and uses the contractual amounts, including for loans with a payment history.
+
+### Scheduled, paid and outstanding balances
+
+Use `repaymentBalances` to reconcile a stream of serviced installments across currencies in one pass. Each currency has its own decimal scale and three schedules with matching due dates. Paid amounts appear on the due date of the installment they cover. A fully paid installment keeps a zero outstanding cash flow on that date.
+
+```ts
+import { flatCurve, presentValue, repaymentBalances } from "quantlib-typescript";
+
+const [usd] = repaymentBalances([{
+  dueDate: "2026-02-28", currencyCode: "USD", decimalPlaces: 2,
+  principalMinor: 10_000n, interestMinor: 300n,
+  principalPaidMinor: 1_200n, interestPaidMinor: 300n,
+}]);
+if (usd) {
+  console.log(usd.outstanding.totalMinor); // 8800n
+  const curve = flatCurve("2026-01-31", 0);
+  console.log(presentValue(usd.outstanding.cashflows, curve)); // 88
+}
+```
+
+The result is sorted by currency code, then by due date within each schedule. An empty stream returns an empty array. The calculation checks each payment against the scheduled principal and interest before combining dates. Supply `totalMinor`, `paidMinor` and `outstandingMinor` for additional consistency checks. Use the exact minor units for reconciliation and the floating-point cash flows for valuation.
 
 ## Early exercise
 

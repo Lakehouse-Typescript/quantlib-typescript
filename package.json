@@ -53,13 +53,17 @@
     "demo": "npm run build && node examples/portfolio.mjs",
     "coverage": "npm run build && node --experimental-test-coverage --test-coverage-include='dist/*.js' --test test/*.test.mjs",
     "format": "prettier --write src test examples reference/*.mjs scripts package.json tsconfig*.json",
-    "lint": "prettier --check src test examples reference/*.mjs scripts package.json tsconfig*.json",
+    "lint": "node scripts/lint.mjs && npm run lint:format",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix",
+    "lint:format": "node scripts/lint-format.mjs src test examples reference/*.mjs scripts package.json tsconfig*.json",
     "prepack": "npm run build",
     "check": "npm test && npm run typecheck && npm run lint && node reference/compare.mjs && npm run test:package",
     "test:browser": "npm run build && node reference/compare.mjs --browser"
   },
   "devDependencies": {
     "@types/node": ">=20",
+    "oxlint": ">=1.95.0",
     "prettier": ">=3",
     "typescript": ">=5.7"
   }
