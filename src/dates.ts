@@ -374,25 +374,47 @@ export function schedule(options: ScheduleOptions): string[] {
     const date = shiftMonths(anchor, forward ? m : -m, calendarEnd);
     if (date > left && date < right) interior.push(date);
   }
-  if (!forward) interior.reverse();
-  if (firstDate !== undefined) interior.unshift(left);
-  if (nextToLastDate !== undefined) interior.push(right);
-  const startDate = format(roll(begin, convention, open));
+  if (!forward) {
+    interior.reverse();
+  }
+  const adjustCoupon = (date: Date) => format(roll(date, convention, open));
+  const startDate = adjustCoupon(begin);
   const endDate = format(roll(finish, terminationConvention, open));
-  if (startDate >= endDate) throw new RangeError("Schedule collapses after date adjustment");
+  if (startDate >= endDate) {
+    throw new RangeError("Schedule collapses after date adjustment");
+  }
   const result = [startDate];
+  function appendCoupon(value: string) {
+    if (value > result[result.length - 1]! && value < endDate) {
+      result.push(value);
+    }
+  }
+
+  // Reserve the adjusted stubs before rolling regular coupons to month-end.
+  if (firstDate !== undefined) {
+    appendCoupon(adjustCoupon(left));
+  }
+  const regularEnd = nextToLastDate === undefined ? endDate : adjustCoupon(right);
   for (const [index, date] of interior.entries()) {
-    // Test for duplicate boundaries before moving regular dates to business month-end.
+    // Check for duplicates at the outer endpoints before the month-end shift.
     if (
       forward &&
+      nextToLastDate === undefined &&
       index === interior.length - 1 &&
       format(roll(date, terminationConvention, open)) === endDate
-    )
+    ) {
       continue;
-    if (!forward && index === 0 && format(roll(date, convention, open)) === startDate) continue;
-    const regular = date !== left && date !== right;
-    const value = format(roll(regular && businessEnd ? monthEnd(date) : date, convention, open));
-    if (value > result[result.length - 1]! && value < endDate) result.push(value);
+    }
+    if (!forward && firstDate === undefined && index === 0 && adjustCoupon(date) === startDate) {
+      continue;
+    }
+    const value = adjustCoupon(businessEnd ? monthEnd(date) : date);
+    if (value < regularEnd) {
+      appendCoupon(value);
+    }
+  }
+  if (nextToLastDate !== undefined) {
+    appendCoupon(regularEnd);
   }
   result.push(endDate);
   return result;

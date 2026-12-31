@@ -51,4 +51,6 @@ Business-day functions default to `"weekends"`. Choose `"none"` for every day, `
 
 With `endOfMonth: true`, a month-end anchor moves regular dates to the ends of their months before business-day adjustment. Explicit stub dates keep their specified day and receive the business-day adjustment. This follows the [upstream schedule tests](https://github.com/lballabio/QuantLib/blob/master/test-suite/schedule.cpp). QuantLib 1.44.1 can also shift explicit stubs to month-end. The generated reference cases cover regular month-end schedules and explicit stubs separately.
 
+Both stub dates use `convention`, even when `terminationConvention` differs. If a regular coupon rolls onto or past an adjusted stub, the schedule keeps the stub and omits that regular coupon. For example, an explicit May 30 penultimate date takes priority over a regular date shifted from May 28 to May 31.
+
 The calendar rules follow QuantLib’s [TARGET](https://github.com/lballabio/QuantLib/blob/master/ql/time/calendars/target.cpp) and [US settlement](https://github.com/lballabio/QuantLib/blob/master/ql/time/calendars/unitedstates.cpp) conventions. Use holiday overrides for additional closures in a specific market.

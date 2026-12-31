@@ -230,6 +230,54 @@ test("explicit first and penultimate dates are preserved independently of EOM", 
   );
 });
 
+test("a regular month-end cannot overtake the explicit penultimate coupon", () => {
+  const terms = {
+    start: "2024-03-28",
+    end: "2024-06-28",
+    tenorMonths: 1,
+    direction: "forward",
+    calendar: "TARGET",
+    endOfMonth: true,
+    convention: "modifiedFollowing",
+  };
+  // March 28 is the last TARGET business day. The regular May 28 would move to May 31.
+  assert.deepEqual(schedule({ ...terms, nextToLastDate: "2024-05-30" }), [
+    terms.start,
+    "2024-04-30",
+    "2024-05-30",
+    terms.end,
+  ]);
+  // A stub that rolls onto the regular date still produces just one boundary.
+  assert.deepEqual(schedule({ ...terms, nextToLastDate: "2024-06-01", convention: "preceding" }), [
+    terms.start,
+    "2024-04-30",
+    "2024-05-31",
+    terms.end,
+  ]);
+});
+
+test("explicit stubs use the coupon convention even when maturity rolls the other way", () => {
+  const terms = {
+    start: "2024-01-01",
+    end: "2024-06-30",
+    tenorMonths: 3,
+    direction: "forward",
+    convention: "preceding",
+    terminationConvention: "following",
+  };
+  assert.deepEqual(schedule({ ...terms, nextToLastDate: "2024-06-29" }), [
+    terms.start,
+    "2024-04-01",
+    "2024-06-28",
+    "2024-07-01",
+  ]);
+  assert.deepEqual(schedule({ ...terms, firstDate: "2024-06-29" }), [
+    terms.start,
+    "2024-06-28",
+    "2024-07-01",
+  ]);
+});
+
 test("schedule rolls duplicate boundaries once and respects the termination convention", () => {
   assert.deepEqual(
     schedule({
