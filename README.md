@@ -4,7 +4,7 @@ Build a yield curve from market quotes, price a bond or swap, and see how a chan
 
 This independent TypeScript implementation of [QuantLib](https://www.quantlib.org/) includes Black–Scholes pricing, Monte Carlo simulation and a command-line tool that reads JSON.
 
-Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/quantlib-typescript/blob/main/FEATURES.md) · [Bond and CLI examples](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/quantlib-typescript/blob/main/FEATURES.md) · [Bond and CLI examples](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-it-locally"></a>
 

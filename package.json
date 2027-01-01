@@ -1,6 +1,7 @@
 {
   "name": "quantlib-typescript",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "Price options, bonds and swaps and measure portfolio risk with native TypeScript, market calendars and calibrated yield curves.",
   "repository": {
     "type": "git",
