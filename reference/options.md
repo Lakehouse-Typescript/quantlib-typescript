@@ -1,5 +1,9 @@
 # European options
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+[Price an option and infer volatility](#price-an-option-and-infer-volatility) · [Choose forward dynamics](#choose-forward-dynamics) · [Read the sensitivities](#read-the-sensitivities) · [Recover annual volatility](#recover-annual-volatility) · [Reprice a hedged portfolio](#reprice-a-hedged-portfolio)
+
 Use `blackScholes` for a spot price with continuous financing and dividends.
 Use `black76` for a lognormal forward or `bachelier` for a normal forward.
 All prices are for one unit of the underlying. Supply time in years and rates

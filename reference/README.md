@@ -1,5 +1,7 @@
 # Numerical verification
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
 The reference suite compares the compiled TypeScript package with the C++ [QuantLib](https://www.quantlib.org/) engines through their [Python bindings](https://pypi.org/project/QuantLib/). Run these commands from a source checkout. The library and its command-line tool use only JavaScript at runtime.
 
 ## Reproduce the stored results

@@ -1,5 +1,7 @@
 # Model guide
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
 Use decimal rates and annualized volatility, a consistent currency for each valuation and ISO dates for calendar calculations. Inputs are plain objects. Valuation functions return fresh results. The library runs synchronously using JavaScript double precision.
 
 | Workflow | Functions | Conventions |

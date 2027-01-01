@@ -1,6 +1,6 @@
 # QuantLib TypeScript — Bond and CLI examples
 
-[Project and setup](README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
 
 ## Calibrate a curve and price a bond
 

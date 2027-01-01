@@ -1,5 +1,7 @@
 # Dates, day counts and schedules
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
 Use civil dates from `1901-01-01` through `2199-12-31`. Arithmetic uses the Gregorian calendar in UTC. `validateDate` returns the original ISO date after checking the format, range and day of month.
 
 ```ts

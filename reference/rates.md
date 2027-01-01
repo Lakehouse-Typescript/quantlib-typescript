@@ -1,5 +1,9 @@
 # Curves, bonds and swaps
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+[Build a discount curve](#build-a-discount-curve) · [Price a bond and measure yield risk](#price-a-bond-and-measure-yield-risk) · [Value a fixed-for-floating swap](#value-a-fixed-for-floating-swap) · [Inspect the cashflows](#inspect-the-cashflows)
+
 Use decimal annual rates, civil dates and currency amounts in a single currency. The examples below share one calibrated curve. All market quotes are illustrative.
 
 ## Build a discount curve
