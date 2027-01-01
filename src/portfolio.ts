@@ -124,3 +124,5 @@ export function pricePortfolio(input: PortfolioInput): PortfolioResult {
   }
   return { ...totals, positions: rows, scenarios: changes };
 }
+
+export type { Risk as PositionRisk };

@@ -286,3 +286,5 @@ export function impliedVolatility(input: ImpliedVolatilityInput): number {
   const { type, time, price } = input;
   return black76ImpliedVolatility({ type, forward: discountedSpot, strike: discountedStrike, time, price });
 }
+
+export type { Contract as OptionContract };
