@@ -115,3 +115,17 @@ test("invalid names, contracts and shocks fail explicitly", () => {
   ])
     assert.throws(() => pricePortfolio({ ...book, scenarios: [{ name: "shock", ...args }] }), pattern);
 });
+
+test("offsetting trades preserve a smaller holding and its scenario returns", () => {
+  const scenarios = [{ name: "flat" }, { name: "up", spotChange: 0.1 }];
+  const small = { ...call, quantity: 1 };
+  const expected = pricePortfolio({ ...market, positions: [small], scenarios });
+  const result = pricePortfolio({
+    ...market,
+    positions: [{ ...call, id: "long", quantity: 1e18 }, small, { ...call, id: "short", quantity: -1e18 }],
+    scenarios,
+  });
+  assert.deepEqual({ ...result, positions: [result.positions[1]] }, expected);
+  assert.equal(result.scenarios[0].npv, result.npv);
+  assert.equal(result.scenarios[0].pnl, 0);
+});
