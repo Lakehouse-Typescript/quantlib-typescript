@@ -95,11 +95,32 @@ export function blackVarianceSurface(input: SurfaceInput): BlackVarianceSurface 
     return times.map((t, j) => finite(t * nonNegative(row[j]!, "volatility") ** 2, "variance"));
   });
 
-  function variance(time: number, strike: number) {
+  function validate(time: number, strike: number) {
     nonNegative(time, "time");
     finite(strike, "strike");
     if (!extrapolate && (time > times.at(-1)! || strike < strikes[0]! || strike > strikes.at(-1)!))
       throw new RangeError("outside the volatility surface");
+  }
+
+  // Index of the first expiry strictly after time.
+  function segment(time: number) {
+    let lo = 0, hi = times.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (times[mid]! <= time) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function slope(row: number[], i: number) {
+    if (i === 0) return row[0]! / times[0]!;
+    if (i === times.length) return row[i - 1]! / times[i - 1]!;
+    return (row[i]! - row[i - 1]!) / (times[i]! - times[i - 1]!);
+  }
+
+  function variance(time: number, strike: number) {
+    validate(time, strike);
     const t = Math.max(times[0]!, Math.min(time, times.at(-1)!));
     const v = interpolate(strikes, strike, (i) => interpolate(times, t, (j) => variances[i]![j]!));
     return finite(v * (time / t), "variance");
@@ -111,10 +132,22 @@ export function blackVarianceSurface(input: SurfaceInput): BlackVarianceSurface 
       return Math.sqrt(variance(t, strike) / t);
     },
     forwardVolatility(start, end, strike) {
-      positive(end - start, "forward interval");
-      return Math.sqrt(
-        nonNegative(variance(end, strike) - variance(start, strike), "forward variance") / (end - start),
-      );
+      const duration = positive(end - start, "forward interval");
+      validate(end, strike);
+      nonNegative(start, "time");
+      const first = segment(start);
+      const last = first === times.length || end <= times[first]! ? first : segment(end);
+      // Subtracting nearly equal total variances loses precision on short intervals.
+      // Use slopes at the edges and telescope all complete interior segments.
+      const rate = interpolate(strikes, strike, (i) => {
+        const row = variances[i]!;
+        if (first === last) return slope(row, first);
+        const left = slope(row, first) * (times[first]! - start);
+        const middle = row[last - 1]! - row[first]!;
+        const right = end === times[last - 1]! ? 0 : slope(row, last) * (end - times[last - 1]!);
+        return (left + middle + right) / duration;
+      });
+      return Math.sqrt(nonNegative(rate, "forward variance"));
     },
   };
 }
