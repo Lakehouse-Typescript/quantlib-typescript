@@ -1,4 +1,4 @@
-# QuantLib TypeScript
+# QuantLib TypeScript - Price bonds, swaps and options with yield curves
 
 Build a yield curve from market quotes, price a bond or swap, and see how a change in volatility affects an options portfolio. The same calculations run in Node.js and browsers.
 

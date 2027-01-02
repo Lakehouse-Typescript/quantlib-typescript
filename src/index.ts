@@ -1,12 +1,123 @@
-export * from "./dates.js";
-export * from "./curves.js";
-export * from "./repayments.js";
-export * from "./bonds.js";
-export * from "./swaps.js";
-export * from "./derivatives.js";
-export * from "./options.js";
-export * from "./tree.js";
-export * from "./exotics.js";
-export * from "./volatility.js";
+export {
+  addDays,
+  addMonths,
+  adjust,
+  advanceBusinessDays,
+  businessDaysBetween,
+  dayCount,
+  endOfMonth,
+  isBusinessDay,
+  isEndOfMonth,
+  schedule,
+  validateDate,
+  yearFraction,
+  type BusinessDayConvention,
+  type Calendar,
+  type CalendarName,
+  type CustomCalendar,
+  type DayCount,
+  type ScheduleOptions,
+} from "./dates.js";
+export {
+  accrualPeriods,
+  bootstrapCurve,
+  compoundFactor,
+  discountCurve,
+  discountFactor,
+  equivalentRate,
+  flatCurve,
+  impliedRate,
+  presentValue,
+  type AccrualPeriod,
+  type CashFlow,
+  type Compounding,
+  type CurveQuote,
+  type DiscountCurve,
+  type DiscountNode,
+  type YieldCurve,
+} from "./curves.js";
+export {
+  repaymentBalances,
+  repaymentCashflows,
+  type RepaymentBalance,
+  type RepaymentCashFlow,
+  type RepaymentRow,
+  type RepaymentSchedule,
+  type ServicedRepaymentRow,
+} from "./repayments.js";
+export {
+  accruedInterest,
+  bondCashflows,
+  bondYield,
+  priceBond,
+  priceBondFromYield,
+  type BondCashFlow,
+  type BondPrice,
+  type BondTerms,
+  type BondYieldPrice,
+} from "./bonds.js";
+export {
+  indexRate,
+  priceSwap,
+  type SwapCashFlow,
+  type SwapPrice,
+  type SwapTerms,
+} from "./swaps.js";
+export {
+  priceCapFloor,
+  priceEuropean,
+  priceForward,
+  priceFra,
+  priceSwaption,
+  type CapFloorTerms,
+  type DatedTerms,
+  type EuropeanTerms,
+  type FraTerms,
+  type SwaptionTerms,
+} from "./derivatives.js";
+export {
+  bachelier,
+  bachelierImpliedVolatility,
+  black76,
+  black76ImpliedVolatility,
+  blackScholes,
+  digitalOption,
+  impliedVolatility,
+  normalCdf,
+  normalPdf,
+  validateOption,
+  type Black76Input,
+  type DigitalOptionInput,
+  type ForwardOptionInput,
+  type ForwardOptionResult,
+  type ImpliedVolatilityInput,
+  type OptionContract,
+  type OptionInput,
+  type OptionResult,
+  type OptionType,
+} from "./options.js";
+export { binomialOption, type BinomialInput, type TreeResult } from "./tree.js";
+export {
+  barrierOption,
+  geometricAsianOption,
+  monteCarloOption,
+  type Barrier,
+  type MonteCarloInput,
+  type SimulationResult,
+} from "./exotics.js";
+export {
+  blackVarianceSurface,
+  sabrVolatility,
+  type BlackVarianceSurface,
+  type SabrInput,
+  type SurfaceInput,
+} from "./volatility.js";
 export { solveRoot, type RootOptions } from "./math.js";
-export * from "./portfolio.js";
+export {
+  pricePortfolio,
+  type PortfolioInput,
+  type PortfolioPosition,
+  type PortfolioResult,
+  type PortfolioScenario,
+  type PositionRisk,
+} from "./portfolio.js";
